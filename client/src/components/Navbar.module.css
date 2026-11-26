@@ -1,0 +1,260 @@
+.container{
+    font-size: 0.95rem;
+
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+.profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem 0.5rem;
+    flex-shrink: 0;
+}
+.profile p:first-of-type{
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    margin-top: 0.25rem;
+}
+.profile p:last-of-type{
+    font-size: 0.76rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: rgba(215, 228, 255, 0.82);
+    text-wrap: balance;
+}
+.profileimage{
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(40px);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.2);
+
+    overflow: hidden;
+}
+.profileimg{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.instants > p,
+.coding > p,
+.social > p{
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 0.25rem 0.75rem 0.35rem;
+    margin-bottom: 0.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.instants a p,
+.coding a p,
+.social a p{
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.instants,
+.coding,
+.social{
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    flex-shrink: 0;
+}
+.instants a,
+.coding a,
+.social a{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 0.4rem 0.75rem;
+    gap: 0.6rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.instants a::before,
+.coding a::before,
+.social a::before{
+    content: "";
+    position: absolute;
+    top: -15%;
+    left: -15%;
+    width: 75%;
+    height: 35%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, 0.8),
+        rgba(150, 170, 255, 0.2) 40%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.instants a::after,
+.coding a::after,
+.social a::after{
+    content: "";
+    position: absolute;
+    bottom: -15%;
+    right: -15%;
+    width: 75%;
+    height: 35%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, 0.8),
+        rgba(90, 130, 255, 0.25) 40%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.instants a:hover,
+.coding a:hover,
+.social a:hover{
+    background:
+        radial-gradient(
+            ellipse at 5% 0%,
+            rgba(255, 255, 255, 0.45),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(255, 255, 255, 0.5),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(10, 15, 35, 0.25)
+        );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.7),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.25),
+        0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.instants a:hover::before,
+.coding a:hover::before,
+.social a:hover::before,
+.instants a:hover::after,
+.coding a:hover::after,
+.social a:hover::after{
+    opacity: 1;
+}
+
+@media (min-width: 1024px){
+    .profile{
+        display: none;
+    }
+    .instants p, .coding p, .social p{
+        display: none;
+    }
+    .icons{
+        height: 22px;
+        width: 22px;
+        flex-shrink: 0;
+    }
+    /* Center icons in the collapsed 80px sidebar */
+    .instants a,
+    .coding a,
+    .social a{
+        justify-content: center;
+        padding: 0.6rem 0;
+        gap: 0;
+    }
+    /* Tighten group spacing */
+    .instants,
+    .coding,
+    .social{
+        gap: 0.1rem;
+    }
+    /* Hide section-label <p> entirely */
+    .instants > p,
+    .coding > p,
+    .social > p{
+        display: none;
+    }
+    .container{
+        gap: 0.4rem;
+        padding: 0.5rem 0.35rem;
+    }
+}
+@media (min-width: 1440px){
+    .container{
+        width: 100%;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+    }
+    .profile{
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    .instants p, .coding p, .social p{
+        display: flex;
+    }
+    /* Reset link layout back to left-aligned with label */
+    .instants a,
+    .coding a,
+    .social a{
+        justify-content: flex-start;
+        padding: 0.4rem 0.75rem;
+        gap: 0.6rem;
+    }
+    .instants,
+    .coding,
+    .social{
+        gap: 0.15rem;
+    }
+    .icons{
+        height: 20px;
+        width: 20px;
+    }
+}
+

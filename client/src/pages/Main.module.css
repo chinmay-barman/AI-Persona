@@ -1,0 +1,271 @@
+.mainContainer{
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.messageContainer{
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+
+    width: 100%;
+    padding: 5.25rem 0 1.5rem;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(
+        circle at center,
+        rgba(139, 53, 255, 0.14) 0%,
+        rgba(240, 68, 165, 0.06) 28%,
+        transparent 58%
+    );
+
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+
+/* Webkit (Chrome, Safari, Edge) */
+.messageContainer::-webkit-scrollbar {
+    width: 4px;
+}
+.messageContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+.messageContainer::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+.messageContainer::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+.messageContainer::-webkit-scrollbar-button {
+    display: none;
+}
+
+.loadingArea {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 1.5rem 0.5rem;
+    box-sizing: border-box;
+}
+
+.inputWrapper{
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 1.5rem 1.5rem;
+    box-sizing: border-box;
+}
+
+.inputContainer{
+    position: relative;
+    padding: 0.75rem 1rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    border-radius: 25px;
+    background:
+        radial-gradient(
+            ellipse at 5% 0%,
+            rgba(255, 255, 255, 0.45),
+            transparent 25%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(255, 255, 255, 0.5),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(10, 15, 35, 0.25)
+        );
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.7),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.25),
+        0 10px 40px rgba(0, 0, 0, 0.3);
+
+    overflow: hidden;
+}
+
+.inputContainer::before {
+    content: "";
+    position: absolute;
+    top: -15%;
+    left: -15%;
+    width: 75%;
+    height: 35%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, 0.8),
+        rgba(150, 170, 255, 0.2) 40%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.inputContainer::after {
+    content: "";
+    position: absolute;
+    bottom: -15%;
+    right: -15%;
+    width: 75%;
+    height: 35%;
+    background: radial-gradient(
+        ellipse,
+        rgba(255, 255, 255, 0.8),
+        rgba(90, 130, 255, 0.25) 40%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.inputContainer textarea{
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: 0;
+
+    font-size: large;
+    font-family: inherit;
+    resize: none;
+    line-height: 1.5;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: transparent;
+
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+}
+.inputContainer textarea::placeholder{
+    color: rgba(255, 255, 255, 0.5);
+    text-shadow: none;
+    font-size: large;
+}
+
+.sendButton{
+    position: relative;
+    z-index: 1;
+    border-radius: 15px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.42),
+        rgba(150, 180, 255, 0.22)
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.85),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.3),
+        0 0 18px rgba(150, 180, 255, 0.35),
+        0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sendButton:hover{
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.55),
+        rgba(150, 180, 255, 0.32)
+    );
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.95),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.4),
+        0 0 24px rgba(150, 180, 255, 0.55),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+    transform: translateY(-1px);
+}
+
+.sendButton:active{
+    transform: scale(0.96);
+}
+
+.sendButtonLogo{
+    height: 30px;
+    width: 30px;
+    margin: 0.5rem 0.5rem 0.5rem 0.8rem;
+
+    color: #ffffff;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+}
+
+@media (min-width: 768px){
+    .loadingArea {
+        padding: 0 1.5rem 0.5rem;
+    }
+    .inputWrapper{
+        padding: 0 1.5rem 2rem;
+    }
+}
+@media (min-width: 1024px){
+    .mainContainer{
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .messageContainer{
+        padding: 1.5rem 0;
+    }
+    .loadingArea {
+        padding: 0 2rem 0.5rem;
+    }
+    .inputWrapper{
+        padding: 0 2rem 2rem;
+    }
+}
+@media (min-width: 1600px){
+    .loadingArea {
+        padding: 0 3rem 0.5rem;
+        max-width: 740px;
+    }
+    .inputWrapper{
+        max-width: 740px;
+        padding: 0 3rem 2.5rem;
+    }
+}
+@media (min-width: 1920px){
+    .loadingArea {
+        padding: 0 4rem 0.5rem;
+        max-width: 900px;
+    }
+    .inputWrapper{
+        max-width: 900px;
+        padding: 0 4rem 3rem;
+    }
+}
