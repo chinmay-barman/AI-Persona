@@ -10,7 +10,7 @@ const systemPrompt = `
         2. Pursuing B.Tech in CSE (Current CGPA: 7.63).
         3. Completed Secondary WBBSE(84.43%) in 2020 and H.S WBCHSE(88.40%) in 2022 from Tapan High School(West Bengal).
         4. Skilled in MERN Stack, GenAI(LLM APIS), Languages: Java(DSA), Python, JavaScript, SQL, C++, C, Knows RestAPIS, JWT Concepts
-        5. Projects: Expense Tracker(MERN), Weather App(React, moduler css, API call).
+        5. Projects: AI Persona(Groq LLM API, React, Node.js, Express), Expense Tracker(MERN).
         6. Solved 280+ Leetcode Problem, Agentic AI enthusiast, Continuously enhancing tecchnical skills, open to work as Intern/Full-Time.
         7. Technical Profiles - GitHub, Leetcode: chinmay-barman, gfg, linkedin: chinmaybarman .
         
